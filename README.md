@@ -11,6 +11,10 @@ the right size, minimized or not.
 [Install notes](#install) ·
 [Privacy](https://deskrecall.pragnyalabs.com/privacy.html)
 
+Launching on MacPip on Wednesday, 2 December 2026. Votes and comments are welcome:
+
+<a href="https://macpip.com/apps/deskrecall?ref=badge"><img src="https://macpip.com/badge/deskrecall.svg" height="58" alt="DeskRecall on MacPip"></a>
+
 ![The DeskRecall window: profiles in a sidebar, the current layout marked as changed, each desktop drawn with its windows](site/images/profiles.png)
 
 ## The problem
