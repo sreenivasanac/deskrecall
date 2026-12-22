@@ -4,7 +4,7 @@ A macOS menu bar app that saves a window layout per display setup and restores i
 
 ## Where things are not obvious
 
-- `RELEASE=1 scripts/build-app.sh` writes the notarized archive and `site/appcast.xml`; without it the script builds, signs and installs the app bundle.
+- `RELEASE=1 scripts/build-app.sh` writes the notarized archive and `site/appcast.xml`, which needs a Developer ID Application identity (otherwise the archive is not notarized and the appcast is left alone); without `RELEASE=1` the script builds, signs and installs the app bundle.
 - `Jev` is the optional decision model; the app works without it.
 
 ## Commands
