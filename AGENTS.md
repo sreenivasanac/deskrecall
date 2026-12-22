@@ -2,12 +2,10 @@
 
 A macOS menu bar app that saves a window layout per display setup and restores it across Mission Control Spaces. Swift and AppKit, with one SwiftUI window; macOS 14 or later.
 
-## Layout
+## Where things are not obvious
 
-- `Sources/DeskRecall/`: `Config` (names, thresholds, settings keys), `Displays` (identity and pairing), `Spaces` (private API), `Windows` (Accessibility), `Profiles` (saved layouts), `Jev` (the optional decision model), `Arranger` (pick the profile, match, move), `App` (menu and actions), `ProfilesWindow`, `SettingsView`, `Panes`, `Updates` (Sparkle), `Diagnostics`, `Uninstall`.
-- `scripts/build-app.sh`: builds, signs and installs the app bundle; `RELEASE=1` writes the notarized archive and `site/appcast.xml`.
-- `scripts/live-test.py`, `scripts/run-cli.sh`: tests against the installed app.
-- `site/`: the website.
+- `RELEASE=1 scripts/build-app.sh` writes the notarized archive and `site/appcast.xml`, which needs a Developer ID Application identity (otherwise the archive is not notarized and the appcast is left alone); without `RELEASE=1` the script builds, signs and installs the app bundle.
+- `Jev` is the optional decision model; the app works without it.
 
 ## Commands
 
