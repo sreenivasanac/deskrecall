@@ -30,7 +30,7 @@
     --measure: 62ch;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
   body {
     margin: 0;
     background: var(--paper);
@@ -51,15 +51,17 @@
   section + section { border-top: 1px solid var(--line); }
 
   /* Header */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  /* Stays in view. The page colour is spread sideways so nothing shows through beside it while scrolling. */
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
   .brand { display: flex; align-items: center; gap: 10px; font: 700 1.2rem "Bricolage Grotesque", sans-serif; color: var(--ink); text-decoration: none; }
   .brand img { width: 36px; height: 36px; }
-  .top nav { display: flex; gap: 22px; font-size: 0.98rem; }
-  .top nav a { text-decoration: none; color: var(--text); }
-  .top nav a:hover { text-decoration: underline; }
+  .top nav { display: flex; align-items: center; gap: 22px; font-size: 0.98rem; white-space: nowrap; }
+  .top nav a:not(.button) { text-decoration: none; color: var(--text); }
+  .top nav a:not(.button):hover { text-decoration: underline; }
+  .top .button { font-size: 0.98rem; padding: 0.6rem 1.05rem; border-radius: 10px; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 40px 0 80px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 40px 0 56px; }
   .hero p.lead { font-size: 1.25rem; line-height: 1.5; margin: 1.4rem 0 1.8rem; max-width: 34ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .button { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; padding: 0.85rem 1.4rem; border-radius: 12px; text-decoration: none; border: 0; cursor: pointer; font-size: 1.05rem; font-family: inherit; }
@@ -91,7 +93,11 @@
   figure { margin: 2rem 0 0; }
   figure img { display: block; width: 100%; height: auto; }
   figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.25rem; }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* The app window, full width. On a phone it keeps a readable size and runs off the right edge. */
+  .window { margin: 0; }
+  #window .window { margin-top: 2rem; }
+  .window img { filter: drop-shadow(0 10px 22px rgba(23,26,69,0.16)); }
+  .window figcaption { margin-top: 1.1rem; }
 
   /* Tables */
   .scroll { overflow-x: auto; margin-top: 1.5rem; }
@@ -103,11 +109,43 @@
   .ours { background: #fff6e6; font-weight: 500; }
   .no { color: var(--muted); }
 
-  /* Steps */
+  /* Steps: a close-up of the app, then what to do */
   ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  ol.steps li { counter-increment: step; }
-  ol.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 8px; background: var(--ink); color: #fff; font: 700 1.1rem "Bricolage Grotesque", sans-serif; margin-bottom: 0.8rem; }
-  ol.steps p { font-size: 1rem; }
+  ol.steps li { counter-increment: step; min-width: 0; }
+  ol.steps h3 { display: flex; align-items: center; gap: 0.7rem; margin: 1.2rem 0 0.6rem; }
+  ol.steps h3::before { content: counter(step); flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: var(--ink); color: #fff; font-size: 1.05rem; }
+  ol.steps p { font-size: 1rem; margin-bottom: 0; }
+  .closeup { height: 204px; overflow: hidden; border-radius: 14px; background: #dde0f4; padding: 28px 0 0 28px; }
+  .closeup img { display: block; max-width: none; height: auto; border-radius: 10px; }
+
+  /* What it decides, beside the settings that steer it */
+  .decide { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; margin-top: 1.5rem; align-items: start; }
+  .decide dl { margin: 0; }
+  .decide dt { font: 700 1.2rem/1.2 "Bricolage Grotesque", "IBM Plex Sans", sans-serif; color: var(--ink); margin-bottom: 0.35rem; }
+  .decide dd { margin: 0; padding-bottom: 1.4rem; max-width: var(--measure); }
+  .decide dt:not(:first-child) { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .decide img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+
+  .never { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .never li { border-top: 2px solid var(--ink); padding-top: 0.9rem; font-weight: 500; color: var(--ink); }
+
+  /* Folded detail */
+  details { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 1.1rem 0; cursor: pointer; list-style: none; font: 700 1.2rem/1.25 "Bricolage Grotesque", "IBM Plex Sans", sans-serif; color: var(--ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
+  summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  summary svg { flex: none; transition: transform 0.2s ease-out; }
+  details[open] summary svg { transform: rotate(180deg); }
+  details:not([open]) { margin-bottom: -1.5rem; }
+  details .two { margin-top: 0.5rem; }
+
+  /* The last word: the desk's colours from the top of the page */
+  .closing { background: linear-gradient(180deg, #2b3190, var(--ink)); color: #fff; border-radius: 28px; padding: 56px 48px; margin: 0 0 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 48px; align-items: center; }
+  .closing h2 { color: #fff; }
+  .closing p { margin: 0; color: rgba(255,255,255,0.85); }
+  .closing .button { background: var(--amber); color: var(--ink); }
+  .closing .button:hover { background: #ffc66e; }
 
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 1.5rem; }
   .two ul, .install ol { padding-left: 1.2rem; margin: 0; max-width: var(--measure); }
@@ -119,13 +157,26 @@
   footer { padding: 36px 0 56px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
 
   @media (max-width: 860px) {
-    .hero, .install, .two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .cols, ol.steps, .pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .hero, .install, .two, .decide { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .cols, ol.steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    ol.steps { gap: 40px; }
+    .never { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .closing { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; margin-bottom: 52px; }
+    .closing .button { justify-self: start; }
+
     .top nav a.optional { display: none; }
     section { padding: 52px 0; }
   }
+  @media (max-width: 370px) { .top nav a[data-umami-event="github"] { display: none; } }
+  @media (max-width: 600px) {
+    .top nav { gap: 16px; }
+    .window .view { margin: 0 -24px -34px; padding: 0 0 64px 24px; overflow: hidden; }
+    .window figcaption { position: relative; margin-top: 0; }
+    .window .view img { width: 660px; max-width: none; }
+    .never { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .win, .screen { transition: none; }
+    .win, .screen, summary svg { transition: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -138,10 +189,12 @@
   <header class="top">
     <a class="brand" href="#"><img src="icon.png" alt="">DeskRecall</a>
     <nav>
-      <a class="optional" href="#differs">How it differs</a>
       <a class="optional" href="#works">How it works</a>
-      <a href="#install">Install</a>
+      <a class="optional" href="#decides">What it decides</a>
+      <a class="optional" href="#differs">How it differs</a>
+      <a class="optional" href="#install">Install</a>
       <a data-umami-event="github" href="https://github.com/sreenivasanac/deskrecall">GitHub</a>
+      <a class="button" data-umami-event="download" href="https://github.com/sreenivasanac/deskrecall/releases/latest/download/DeskRecall.zip">Download</a>
     </nav>
   </header>
 
@@ -170,6 +223,11 @@
       </div>
     </div>
 
+    <figure class="window">
+      <div class="view"><img src="images/profiles-1960.webp" srcset="images/profiles-700.webp 700w, images/profiles-1200.webp 1200w, images/profiles-1960.webp 1960w" sizes="(max-width: 600px) 660px, (max-width: 1120px) calc(100vw - 48px), 1072px" width="1960" height="1336" alt="The DeskRecall window, with the profiles, Settings and About in a sidebar. The current profile is marked as having three windows moved, with buttons to put them back or keep the change. A saved layout is drawn display by display and desktop by desktop, with each window's app icon, and a small picture of how the displays are arranged."></div>
+      <figcaption>Three saved profiles, and the current one with three windows out of place. The windows shown are made up.</figcaption>
+    </figure>
+
     <section id="problem">
       <h2>macOS forgets where your windows go</h2>
       <p>You plug your laptop into the monitor at home, then into the ones at the office, then work from the sofa. Each time, your windows end up wherever they landed.</p>
@@ -183,14 +241,82 @@
     <section id="works">
       <h2>Save a layout once, get it back every time</h2>
       <ol class="steps">
-        <li><h3>Put your windows where you want them</h3><p>Across every display and desktop. Minimize the ones you want out of the way.</p></li>
-        <li><h3>Save a profile</h3><p>One per display setup: laptop only, home monitor, office monitors. It takes one click.</p></li>
-        <li><h3>Arrange</h3><p>Click Arrange, or just plug a display in. DeskRecall finds the profile for the displays connected now and moves every window back.</p></li>
+        <li>
+          <div class="closeup"><img src="images/step-profiles.webp" width="458" height="328" style="width:246px" loading="lazy" alt="Three saved profiles: Home desk, Laptop only, and Office, two monitors."></div>
+          <h3>Save a profile</h3>
+          <p>Put your windows where you want them, across every display and desktop, and save. One profile per display setup: laptop only, home monitor, office monitors.</p>
+        </li>
+        <li>
+          <div class="closeup"><img src="images/step-setup.webp" width="630" height="245" style="width:340px" loading="lazy" alt="The set-up checklist, with Arrange automatically when displays change ticked."></div>
+          <h3>Plug a display in</h3>
+          <p>DeskRecall finds the profile for the displays connected now and moves your windows back. Or click Arrange whenever you like.</p>
+        </li>
+        <li>
+          <div class="closeup"><img src="images/step-moved.webp" width="860" height="250" style="width:450px" loading="lazy" alt="Home desk with three windows moved, and the buttons Put Windows Back and Keep This Layout."></div>
+          <h3>Check which windows moved</h3>
+          <p>The menu says how many windows have moved since. Put them back, or keep the change.</p>
+        </li>
       </ol>
-      <figure>
-        <img src="images/profiles.png" width="1960" height="1336" alt="The DeskRecall window, with the profiles, Settings and About in a sidebar. The current profile is marked as having three windows moved, with buttons to put them back or keep the change. A saved layout is drawn display by display and desktop by desktop, with each window's app icon, and a small picture of how the displays are arranged.">
-        <figcaption>Every profile is a picture you can check: the displays as they were arranged, each desktop to scale, and what was minimized. The windows shown are made up.</figcaption>
+    </section>
+
+    <section id="window">
+      <h2>Every layout drawn as a picture</h2>
+      <p>Each profile shows how the displays were arranged, every desktop to scale with its windows, and the minimized ones underneath. The one you are on is marked Current.</p>
+      <figure class="window">
+        <div class="view"><img src="images/profiles-dark-1960.webp" srcset="images/profiles-dark-980.webp 980w, images/profiles-dark-1960.webp 1960w" sizes="(max-width: 600px) 660px, (max-width: 1120px) calc(100vw - 48px), 1072px" width="1960" height="1336" loading="lazy" alt="The DeskRecall window in dark mode: the profiles in a sidebar beside Home desk, with its two displays and each desktop drawn with its windows."></div>
       </figure>
+    </section>
+
+    <section id="decides">
+      <h2>What DeskRecall decides on its own</h2>
+      <p>It moves other apps' windows, so you should know when it acts without asking.</p>
+      <div class="decide">
+        <dl>
+          <dt>Which profile to use</dt>
+          <dd>The one saved on exactly the connected monitors. With several, the one you last used there. With none, the closest one, and only without asking when it is the single clear match for a setup of the same shape.</dd>
+          <dt>Which window is which</dt>
+          <dd>A window that stayed open, shows the same file or has the same title is recognised for certain. Reopened windows with changed titles are paired only when one pairing clearly beats the others.</dd>
+          <dt>When it is not sure</dt>
+          <dd>It follows your setting: ask, use the best guess, or leave the window alone. Arranging on its own after a display change, it never guesses a profile and never asks. Unsure windows then stay where they are, unless you chose the best guess.</dd>
+          <dt>When it acts unasked</dt>
+          <dd>Only after the set of connected displays changes, a few seconds later, and only while Auto-arrange is on.</dd>
+        </dl>
+        <img src="images/settings-pane.webp" srcset="images/settings-pane-680.webp 680w, images/settings-pane.webp 1110w" sizes="(max-width: 860px) calc(100vw - 48px), 460px" width="1110" height="1142" loading="lazy" alt="The Settings pane: arrange automatically when displays change, what to do when unsure which window is which, launch at login, Accessibility permission, the optional TypeSafe Jev key, and update checks.">
+      </div>
+      <details>
+        <summary>How it tells monitors and windows apart <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></summary>
+      <div class="two">
+        <div>
+          <h3>Two monitors of the same model are not the same monitor</h3>
+          <ul>
+            <li>A monitor is identified by vendor, model and serial number. Many monitors ship with a placeholder serial, so DeskRecall also records the week and year it was made and the identifier macOS gives it.</li>
+            <li>The monitor at the office does not pick up the profile you saved at home, even when both are the same model.</li>
+            <li>Two identical monitors side by side each keep their own windows.</li>
+            <li>The same monitor at a different scaled resolution is still the same monitor.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>A window is more than its title</h3>
+          <ul>
+            <li>While a window stays open it is recognised exactly, whatever its title says now. Plugging and unplugging displays never closes windows, so this covers the everyday case.</li>
+            <li>After that: the file it shows, then its title.</li>
+            <li>Windows of Chrome and other Chromium browsers are matched only within their own browser profile. A Work window never takes a Personal window's place.</li>
+            <li>What is still unclear, an app reopened with several windows whose titles have changed, is weighed by the words the titles share and by where the windows sit. You choose what happens when even that is unsure: ask, take the best guess, or leave the window alone.</li>
+          </ul>
+        </div>
+      </div>
+      </details>
+    </section>
+
+    <section id="never">
+      <h2>It never</h2>
+      <ul class="never">
+        <li>Launches, quits or closes an app.</li>
+        <li>Touches full-screen windows, or windows that are not in the profile.</li>
+        <li>Changes a saved profile unless you press Save, Update, Rename or Delete.</li>
+        <li>Asks for an account, or sends analytics or crash reports.</li>
+      </ul>
+      <p style="margin-top:2.5rem">Everything is decided on your Mac. If you want a second opinion on the reopened windows the rules are unsure about, you can add a key for <a href="https://typesafe.ai">TypeSafe Jev</a>, a decision model. With a key, the titles of those windows and the names of their app, the profile and its displays are sent to it. Without a key nothing about your windows leaves your Mac. The <a href="privacy.html">privacy page</a> lists everything the app stores and sends.</p>
     </section>
 
     <section id="differs">
@@ -212,7 +338,8 @@
         </table>
       </div>
 
-      <h3 style="margin-top:3rem">And from Moom, BetterTouchTool, Raycast and Magnet</h3>
+      <details>
+        <summary>And from Moom, BetterTouchTool, Raycast and Magnet <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></summary>
       <p>These are window managers first: they are very good at placing the window in front of you with a shortcut or a drag, and DeskRecall does none of that. Three of them can also save a layout, and BetterTouchTool has come furthest. This is how far each goes, according to each maker's own documentation.</p>
       <div class="scroll">
         <table>
@@ -230,35 +357,7 @@
         </table>
       </div>
       <p style="margin-top:1rem;font-size:0.95rem;color:var(--muted)">Checked in November 2026 against the <a href="https://manytricks.com/moom/help/customactions.html">Moom help</a>, BetterTouchTool's release notes and its developer's answers on the forum (<a href="https://community.folivora.ai/t/absolute-monitor-targeting-multi-monitor-workflow-reliability/45946">moving between desktops</a>, <a href="https://community.folivora.ai/t/save-and-restore-window-layouts-across-multiple-spaces/48005">layouts across desktops</a>), the <a href="https://manual.raycast.com/window-management">Raycast manual</a> and the <a href="https://magnet.crowdcafe.com/">Magnet site</a>. These apps change; tell me if a cell is out of date.</p>
-    </section>
-
-    <section id="identity">
-      <h2>It knows which monitor, and which window</h2>
-      <div class="two">
-        <div>
-          <h3>Two monitors of the same model are not the same monitor</h3>
-          <ul>
-            <li>A monitor is identified by vendor, model and serial number. Many monitors ship with a placeholder serial, so DeskRecall also records the week and year it was made and the identifier macOS gives it.</li>
-            <li>The monitor at the office does not pick up the profile you saved at home, even when both are the same model.</li>
-            <li>Two identical monitors side by side each keep their own windows.</li>
-            <li>The same monitor at a different scaled resolution is still the same monitor.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>A window is more than its title</h3>
-          <ul>
-            <li>While a window stays open it is recognised exactly, whatever its title says now. Plugging and unplugging displays never closes windows, so this covers the everyday case.</li>
-            <li>After that: the file it shows, then its title.</li>
-            <li>Windows of Chrome and other Chromium browsers are matched only within their own browser profile. A Work window never takes a Personal window's place.</li>
-            <li>What is still unclear, an app reopened with several windows whose titles have changed, is weighed by the words the titles share and by where the windows sit. You choose what happens when even that is unsure: ask, take the best guess, or leave the window alone.</li>
-          </ul>
-        </div>
-      </div>
-      <figure class="pair">
-        <img src="images/settings.png" width="1960" height="1336" alt="The Settings pane: arrange automatically when displays change, what to do when unsure which window is which, launch at login, Accessibility permission, the optional TypeSafe Jev key, and update checks.">
-        <img src="images/profiles-dark.png" width="1960" height="1336" alt="The Profiles window in dark mode.">
-      </figure>
-      <p style="margin-top:1.5rem">All of this is decided on your Mac. If you want a second opinion on the reopened windows the rules are unsure about, you can add a key for <a href="https://typesafe.ai">TypeSafe Jev</a>, a decision model. With a key, the titles of those windows and the names of their app, the profile and its displays are sent to it. Without a key nothing about your windows leaves your Mac. The <a href="privacy.html">privacy page</a> lists everything the app stores and sends.</p>
+      </details>
     </section>
 
     <section id="install">
@@ -292,6 +391,14 @@ scripts/build-app.sh</pre>
         </div>
       </div>
     </section>
+
+    <div class="closing">
+      <div>
+        <h2>Get your windows back on every desk</h2>
+        <p>Free and open source. macOS 14 or later, Apple Silicon and Intel. Signed and notarized by Apple.</p>
+      </div>
+      <a class="button" data-umami-event="download" href="https://github.com/sreenivasanac/deskrecall/releases/latest/download/DeskRecall.zip">Download for macOS</a>
+    </div>
   </main>
 
   <footer>
